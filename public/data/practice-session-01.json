@@ -1,0 +1,248 @@
+{
+    "title": "Senior Frontend Engineer – Monetization Team Practice",
+    "description":
+			"Practice real Toggl-style frontend test questions focused on monetization scenarios — including React performance, billing logic, A/B testing, and architecture design.",
+    "total": 23,
+    "items": [
+      {
+        "id": "q1",
+        "section": "Open-Ended",
+        "type": "open-ended",
+        "question": "You’re implementing a pricing experiment that changes the layout and CTA text of the Upgrade modal. How would you design the frontend so the experiment can be easily toggled on/off and A/B tested?",
+        "answer": "Use a feature flag/evaluation layer (e.g., LaunchDarkly or homegrown), decouple variant config from presentation, and render variants via a small orchestration component. Ensure server- or hydration-safe evaluation to avoid flicker. Keep analytics keyed per-variant.",
+        "explanation": "Flags isolate rollout; variant config keeps changes low-risk; SSR/hydration-safe evaluation prevents UI jitter.",
+        "tags": ["feature-flags", "experiments", "ab-testing"]
+      },
+      {
+        "id": "q2",
+        "section": "Open-Ended",
+        "type": "open-ended",
+        "question": "A React component that displays the subscription plan keeps re-rendering even when props don’t change. How would you diagnose and fix this?",
+        "answer": "Use React DevTools Profiler, inspect prop reference stability, and wrap with React.memo. Memoize callbacks with useCallback and derived data with useMemo. Avoid recreating objects/functions in render and keep context values stable.",
+        "explanation": "Re-renders often come from unstable references or context churn; profiling plus memoization mitigates it.",
+        "tags": ["react", "performance", "memoization"]
+      },
+      {
+        "id": "q3",
+        "section": "Open-Ended",
+        "type": "open-ended",
+        "question": "How would you structure API error handling for billing operations that require retries (e.g., failed Stripe charges)?",
+        "answer": "Centralize fetch/axios client with typed errors, implement exponential backoff for 5xx/429, avoid retrying 4xx, and surface user-friendly messages. Coordinate with React Query retry and invalidate relevant queries after final state.",
+        "explanation": "A single gateway ensures consistent policies; retry only when useful; keep UI and cache coherent.",
+        "tags": ["errors", "retry", "react-query"]
+      },
+      {
+        "id": "q4",
+        "section": "Open-Ended",
+        "type": "open-ended",
+        "question": "How do you ensure type safety when integrating third-party payment SDKs in a TypeScript React app?",
+        "answer": "Install official types or declare modules; wrap SDK calls with typed adapters and validate payloads at runtime with zod/io-ts. Narrow types at boundaries and keep domain models internal.",
+        "explanation": "SDKs can be loosely typed; adapters and runtime validation guard correctness.",
+        "tags": ["typescript", "sdk", "validation"]
+      },
+      {
+        "id": "q5",
+        "section": "Open-Ended",
+        "type": "open-ended",
+        "question": "A billing dashboard takes 5+ seconds to show data after login. What strategies improve perceived and actual performance?",
+        "answer": "Show skeletons, prefetch critical queries post-auth, parallelize requests, cache via React Query, batch requests where possible, and lazy-load noncritical sections.",
+        "explanation": "Perceived speed (skeletons) + actual speed (prefetch, parallel) yields better UX.",
+        "tags": ["performance", "prefetch", "skeletons"]
+      },
+      {
+        "id": "q6",
+        "section": "Code Reading",
+        "type": "mcq",
+        "question": "What will be logged?",
+        "code": "function getPrice(discount = 0, price = 100) {\n  return price - discount;\n}\nconsole.log(getPrice(undefined, 200));",
+        "choices": [
+          { "id": "a", "text": "100" },
+          { "id": "b", "text": "200" },
+          { "id": "c", "text": "0" },
+          { "id": "d", "text": "NaN" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Default param for discount is 0; call becomes (0, 200) → 200 - 0 = 200.",
+        "tags": ["js", "defaults"]
+      },
+      {
+        "id": "q7",
+        "section": "Code Reading",
+        "type": "mcq",
+        "question": "Main difference between useEffect and useLayoutEffect?",
+        "choices": [
+          { "id": "a", "text": "useLayoutEffect runs before paint; useEffect after." },
+          { "id": "b", "text": "useLayoutEffect is only for CSS layout changes." },
+          { "id": "c", "text": "useEffect blocks paint; useLayoutEffect never does." },
+          { "id": "d", "text": "No difference in timing." }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Layout effect flushes synchronously after DOM mutations but before paint.",
+        "tags": ["react", "hooks"]
+      },
+      {
+        "id": "q8",
+        "section": "Code Reading",
+        "type": "mcq",
+        "question": "Which prevents unnecessary re-renders?",
+        "choices": [
+          { "id": "a", "text": "Passing new inline arrow functions as props" },
+          { "id": "b", "text": "Using React.memo with stable props" },
+          { "id": "c", "text": "Storing every value in context" },
+          { "id": "d", "text": "Recreating objects in render" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "React.memo depends on referentially stable props to skip renders.",
+        "tags": ["react", "performance"]
+      },
+      {
+        "id": "q9",
+        "section": "Code Reading",
+        "type": "mcq",
+        "question": "What is logged?",
+        "code": "async function* gen() {\n  yield 1;\n  yield await Promise.resolve(2);\n}\n(async () => {\n  for await (let v of gen()) console.log(v);\n})();",
+        "choices": [
+          { "id": "a", "text": "1 then 2" },
+          { "id": "b", "text": "2 then 1" },
+          { "id": "c", "text": "Error" },
+          { "id": "d", "text": "Promise objects" }
+        ],
+        "correctChoiceId": "a",
+        "explanation": "Async generator yields 1, then awaits 2; loop prints in order.",
+        "tags": ["js", "async-iterators"]
+      },
+      {
+        "id": "q10",
+        "section": "Code Reading",
+        "type": "mcq",
+        "question": "Which snippet correctly memoizes an expensive calculation?",
+        "choices": [
+          { "id": "a", "text": "Call expensiveCalc(data) directly" },
+          { "id": "b", "text": "useMemo(() => expensiveCalc(data), [])" },
+          { "id": "c", "text": "useCallback(expensiveCalc, [data])" },
+          { "id": "d", "text": "useMemo(() => expensiveCalc(data), [data])" }
+        ],
+        "correctChoiceId": "d",
+        "explanation": "Memoize and recompute only when data changes.",
+        "tags": ["react", "useMemo"]
+      },
+      {
+        "id": "q11",
+        "section": "Billing",
+        "type": "open-ended",
+        "question": "Backend returns { plan: \"pro\", nextBilling: null } for a user on trial. How do you display this gracefully?",
+        "answer": "Treat null as an indicator of trial state; show 'Trial active' and, if available, show trial end date from a separate field. Hide renewal-specific CTAs until promotion or end of trial.",
+        "explanation": "Null often means no scheduled invoice; trial requires separate messaging.",
+        "tags": ["billing", "edge-cases"]
+      },
+      {
+        "id": "q12",
+        "section": "Billing",
+        "type": "open-ended",
+        "question": "Payment succeeded but UI shows 'processing...' for seconds. What causes the delay?",
+        "answer": "Asynchronous webhook confirmation, eventual consistency between payment provider and backend, stale cache. Use polling/refetch on webhook receipt or server-sent updates.",
+        "explanation": "Stripe-like flows finalize via webhooks; UI must reconcile later.",
+        "tags": ["stripe", "webhooks", "react-query"]
+      },
+      {
+        "id": "q13",
+        "section": "Billing",
+        "type": "open-ended",
+        "question": "How would you handle currency localization across components?",
+        "answer": "Centralize formatting with Intl.NumberFormat and pass a locale/currency context. Keep minor units consistent (e.g., cents) and avoid mixing server-formatted strings with client formatting.",
+        "explanation": "Consistent formatter + context avoids divergence.",
+        "tags": ["i18n", "currency"]
+      },
+      {
+        "id": "q14",
+        "section": "Billing",
+        "type": "open-ended",
+        "question": "Running a price-experiment flag causes variant flicker. How do you avoid it?",
+        "answer": "Evaluate flags server-side or during SSR/hydration-safe path; gate first paint on resolved variant or use render-as-you-fetch with suspense-ready data.",
+        "explanation": "First paint must already know the chosen variant.",
+        "tags": ["ssr", "feature-flags"]
+      },
+      {
+        "id": "q15",
+        "section": "Billing",
+        "type": "open-ended",
+        "question": "You track conversions from header, modal, and footer CTAs. How do you avoid double counting?",
+        "answer": "Emit analytics with unique event IDs and deduplicate on client/session. Debounce rapid clicks and ensure a single 'conversion' event per checkout session.",
+        "explanation": "Stable IDs + dedupe guarantees clean metrics.",
+        "tags": ["analytics", "events"]
+      },
+      {
+        "id": "q16",
+        "section": "Architecture",
+        "type": "open-ended",
+        "question": "Why use React Query/TanStack Query for subscription/billing data?",
+        "answer": "Automatic caching, request deduping, retries, background refresh, and easy invalidation create a robust async state layer with minimal boilerplate.",
+        "explanation": "It replaces ad-hoc loaders and keeps UI fresh.",
+        "tags": ["react-query", "caching"]
+      },
+      {
+        "id": "q17",
+        "section": "Architecture",
+        "type": "open-ended",
+        "question": "Explain optimistic vs server-confirmed updates in checkout flows.",
+        "answer": "Optimistic updates show success immediately, then reconcile; server-confirmed waits for provider/backend confirmation before updating UI. Prefer confirmed for monetary operations to avoid false positives.",
+        "explanation": "Money ops favor correctness over speed.",
+        "tags": ["optimistic", "consistency"]
+      },
+      {
+        "id": "q18",
+        "section": "Architecture",
+        "type": "open-ended",
+        "question": "How would you organize code for a modular pricing page experiment that may roll out gradually?",
+        "answer": "Isolate under /experiments/pricing-v2 with entry component behind a flag, route-level split, and variant components. Keep analytics, copy, and configs colocated.",
+        "explanation": "Modularity enables safe rollout and rollback.",
+        "tags": ["architecture", "experiments"]
+      },
+      {
+        "id": "q19",
+        "section": "Architecture",
+        "type": "open-ended",
+        "question": "How would you mock and test the billing API without hitting live Stripe?",
+        "answer": "Use Stripe test keys locally, MSW to intercept network calls, seed fixtures for success/failure, and write integration tests that assert UI states per scenario.",
+        "explanation": "Network interception keeps tests fast and safe.",
+        "tags": ["testing", "msw", "stripe"]
+      },
+      {
+        "id": "q20",
+        "section": "Architecture",
+        "type": "open-ended",
+        "question": "Ensure GDPR-compliant handling of user emails collected on pricing pages. What precautions are necessary?",
+        "answer": "Obtain explicit consent, minimize data, avoid logging emails in telemetry, encrypt at rest/in transit, honor deletion/export requests, and gate marketing flows behind consent flags.",
+        "explanation": "Privacy by design reduces risk and cost.",
+        "tags": ["gdpr", "privacy"]
+      },
+      {
+        "id": "q21",
+        "section": "Theory",
+        "type": "open-ended",
+        "question": "What is a higher-order component (HOC), and when prefer hooks?",
+        "answer": "An HOC is a function that takes a component and returns an enhanced one. Prefer hooks for composability and clearer props; use HOCs mainly for legacy or cross-cutting concerns.",
+        "explanation": "Hooks simplify reuse and avoid wrapper hell.",
+        "tags": ["react", "hoc", "hooks"]
+      },
+      {
+        "id": "q22",
+        "section": "Theory",
+        "type": "open-ended",
+        "question": "Define idempotency in payment requests.",
+        "answer": "Making the same request multiple times results in a single charge. Use an idempotency key so retries don’t duplicate charges.",
+        "explanation": "Prevents double-billing under retries/timeouts.",
+        "tags": ["payments", "idempotency"]
+      },
+      {
+        "id": "q23",
+        "section": "Theory",
+        "type": "open-ended",
+        "question": "Why might a component’s state not update immediately after setState?",
+        "answer": "State updates are batched and applied on the next render. Read updated values in effects or via the next render, not immediately after calling setState.",
+        "explanation": "React schedules, it doesn’t mutate synchronously.",
+        "tags": ["react", "state"]
+      }
+    ]
+  }
+  

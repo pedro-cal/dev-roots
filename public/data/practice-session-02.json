@@ -1,0 +1,177 @@
+{
+    "title": "Practice Set B – Core, Experimentation, Performance & Design (Expanded)",
+    "total": 16,
+    "items": [
+      {
+        "id": "bq1",
+        "section": "Theory",
+        "type": "open-ended",
+        "question": "What is the main difference between useEffect and useLayoutEffect, and when should each be used?",
+        "answer": "useEffect runs after paint; useLayoutEffect runs synchronously after DOM mutations but before paint (it can block rendering). Use useLayoutEffect for DOM measurements or synchronous visual adjustments; useEffect for data fetching, subscriptions, and non-blocking side effects.",
+        "explanation": "Choosing the right hook prevents layout thrash/flicker and keeps rendering smooth.",
+        "tags": ["react", "hooks", "layout"]
+      },
+      {
+        "id": "bq2",
+        "section": "Open-Ended",
+        "type": "open-ended",
+        "question": "In React, how can you prevent unnecessary re-renders when passing functions as props to child components?",
+        "answer": "Wrap handlers in useCallback with correct dependencies, and memoize children with React.memo so prop references stay stable. Alternatively lift stable actions to context or module scope when appropriate.",
+        "explanation": "Stable references let React.memo skip renders and keep trees fast.",
+        "tags": ["react", "performance", "memoization"]
+      },
+      {
+        "id": "bq3",
+        "section": "Code Reading",
+        "type": "mcq",
+        "question": "Given the code below, what is logged and why?",
+        "code": "console.log(1);\nsetTimeout(() => console.log(2), 0);\nPromise.resolve().then(() => console.log(3));\nconsole.log(4);",
+        "choices": [
+          { "id": "a", "text": "1, 2, 3, 4" },
+          { "id": "b", "text": "1, 3, 2, 4" },
+          { "id": "c", "text": "1, 4, 3, 2" },
+          { "id": "d", "text": "1, 4, 2, 3" }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "Sync logs first (1,4), then microtasks (Promise → 3), then macrotasks (setTimeout → 2).",
+        "tags": ["javascript", "event-loop", "promises"]
+      },
+      {
+        "id": "bq4",
+        "section": "Open-Ended",
+        "type": "open-ended",
+        "question": "Write a small function in TypeScript that recursively sums the values yielded by a generator function.",
+        "answer": "```ts\nfunction sumGen(gen: Generator<number, any, any>): number {\n  const { value, done } = gen.next();\n  return done ? 0 : value + sumGen(gen);\n}\n```",
+        "explanation": "Consumes one value per call and recurses until the generator is done.",
+        "tags": ["typescript", "generators", "recursion"]
+      },
+      {
+        "id": "bq5",
+        "section": "Open-Ended",
+        "type": "open-ended",
+        "question": "Explain how you’d type a fetchUsers function in TypeScript that returns a promise resolving to an array of User objects, where each user has id and name properties.",
+        "answer": "```ts\ntype User = { id: number; name: string };\nasync function fetchUsers(): Promise<User[]> {\n  const res = await fetch('/api/users');\n  return res.json() as Promise<User[]>;\n}\n```",
+        "explanation": "Return type declares the async contract; the User type ensures each object has id/name.",
+        "tags": ["typescript", "fetch", "types"]
+      },
+      {
+        "id": "bq6",
+        "section": "Architecture",
+        "type": "open-ended",
+        "question": "You’re testing a new signup flow that shortens the number of required fields from 6 to 3. State a clear hypothesis, define one primary metric and one guardrail metric, and explain briefly how you’d determine success.",
+        "answer": "Hypothesis: Reducing required fields from 6→3 increases signup completion rate. Primary metric: signup conversion rate. Guardrail: account quality (e.g., activation within 7 days). Success: statistically significant lift in conversions with no meaningful drop in the guardrail.",
+        "explanation": "A crisp hypothesis plus success/guardrail metrics prevents shipping harmful lifts.",
+        "tags": ["experimentation", "metrics", "hypothesis"]
+      },
+      {
+        "id": "bq7",
+        "section": "Code Reading",
+        "type": "mcq",
+        "question": "You notice your app’s Largest Contentful Paint (LCP) is high on first load. Which optimization will most directly improve it?",
+        "choices": [
+          { "id": "a", "text": "Code splitting the settings page" },
+          { "id": "b", "text": "Lazy-loading below-the-fold images" },
+          { "id": "c", "text": "Preloading the hero image and critical CSS" },
+          { "id": "d", "text": "Reducing API call count after page load" }
+        ],
+        "correctChoiceId": "c",
+        "explanation": "LCP is driven by the main above-the-fold element; preloading its assets shortens the time to paint.",
+        "tags": ["performance", "lcp", "web-vitals"]
+      },
+      {
+        "id": "bq8",
+        "section": "Architecture",
+        "type": "open-ended",
+        "question": "You have three experiment variants of a pricing card (A/B/C), each with minor visual and text changes. How would you architect the React components to keep the code simple, maintainable, and experiment-friendly?",
+        "answer": "Expose a single <PricingCard variant=\"A\"|\"B\"|\"C\" /> using a shared layout and a small VARIANTS config for copy/styles. Gate selection behind a feature flag, keep analytics keys per-variant, and code-split the experiment route if heavy.",
+        "explanation": "Config-driven variants minimize diffs and keep experiments fast to ship/rollback.",
+        "tags": ["react", "experiments", "architecture"]
+      },  
+      {
+        "id": "bq9",
+        "section": "Open-Ended",
+        "type": "open-ended",
+        "question": "What’s the difference between a controlled and an uncontrolled component in React, and when would you use each?",
+        "answer": "Controlled: value and updates managed by React state via props/onChange; enables validation, sync, and analytics. Uncontrolled: DOM holds state (refs) with defaultValue; simpler and often faster for non-critical fields.",
+        "explanation": "Pick controlled for tight UX/validation; uncontrolled for simple or high-volume inputs.",
+        "tags": ["react", "forms"]
+      },
+      {
+        "id": "bq10",
+        "section": "Open-Ended",
+        "type": "open-ended",
+        "question": "What’s a higher-order component (HOC)? Show a short code example.",
+        "answer": "An HOC is a function that takes a component and returns an enhanced one.\n```tsx\nfunction withLogger<P>(Component: React.FC<P>) {\n  return function Wrapped(props: P) {\n    console.log('Render');\n    return <Component {...props} />;\n  };\n}\n```",
+        "explanation": "HOCs add cross-cutting behavior; hooks are preferred today for most reuse.",
+        "tags": ["react", "hoc"]
+      },
+      {
+        "id": "bq11",
+        "section": "Code Reading",
+        "type": "mcq",
+        "question": "Given the code below, what will be logged and why?",
+        "code": "async function test() {\n  console.log('A');\n  await Promise.resolve();\n  console.log('B');\n}\ntest();\nconsole.log('C');",
+        "choices": [
+          { "id": "a", "text": "A, B, C" },
+          { "id": "b", "text": "A, C, B" },
+          { "id": "c", "text": "C, A, B" },
+          { "id": "d", "text": "A, (microtask) B, then C" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Async function logs A, yields to microtask at await; synchronous C runs next; microtask resumes → B.",
+        "tags": ["javascript", "async-await", "event-loop"]
+      },
+      {
+        "id": "bq12",
+        "section": "Architecture",
+        "type": "open-ended",
+        "question": "Your onboarding flow has a 40% drop-off between steps 2 and 3. Propose one experiment, the best success metric, and one prod constraint.",
+        "answer": "Experiment: Auto-fill step 3 from prior answers and reduce frictional fields. Success metric: completion rate of step 3 (or overall signup conversion). Constraint: avoid pre-filling sensitive PII and respect consent/GDPR.",
+        "explanation": "Targets the bottleneck with a measurable lift while staying compliant.",
+        "tags": ["experimentation", "onboarding", "gdpr"]
+      },
+      {
+        "id": "bq13",
+        "section": "Architecture",
+        "type": "open-ended",
+        "question": "You’re planning to test two pricing models (monthly vs annual default). How would you structure the experiment to ensure data reliability and guard against misleading conclusions?",
+        "answer": "Randomize by stable user ID, equal traffic, identical UI except default, block/stratify by key segments, enforce idempotent analytics, pre-compute sample size and run window, and define guardrails (refund rate, churn).",
+        "explanation": "Controls cohort bias and ensures statistically valid comparison.",
+        "tags": ["experimentation", "pricing", "statistics"]
+      },
+      {
+        "id": "bq14",
+        "section": "Code Reading",
+        "type": "mcq",
+        "question": "Which of these changes will most likely reduce JavaScript bundle size?",
+        "choices": [
+          { "id": "a", "text": "Converting all .js files to .mjs" },
+          { "id": "b", "text": "Using tree-shaking and dynamic imports" },
+          { "id": "c", "text": "Switching to React.StrictMode" },
+          { "id": "d", "text": "Memoizing all components" }
+        ],
+        "correctChoiceId": "b",
+        "explanation": "Tree-shaking removes unused exports; dynamic imports split code so non-critical chunks load on demand.",
+        "tags": ["performance", "bundling", "code-splitting"]
+      },
+      {
+        "id": "bq15",
+        "section": "Open-Ended",
+        "type": "open-ended",
+        "question": "In a React app, what is the main difference between code splitting and lazy loading, and how do they work together?",
+        "answer": "Code splitting creates separate chunks during build; lazy loading defers fetching those chunks until needed (e.g., via React.lazy/Suspense or dynamic import). Together they ship less JS upfront and improve FCP/LCP.",
+        "explanation": "Production-ready apps combine both to reduce initial payload.",
+        "tags": ["react", "performance", "lazy-loading"]
+      },
+      {
+        "id": "bq16",
+        "section": "Architecture",
+        "type": "open-ended",
+        "question": "You need to build a dashboard showing 4 cards (Analytics, Revenue, Users, Experiments). Each card has different data, but the same layout and load state. Describe a simple component architecture that avoids repetition and scales well.",
+        "answer": "Create a <DashboardCard> base handling title, layout, loading/skeleton, and error. Each card passes only its content component: <DashboardCard title=\"Revenue\"><RevenueContent/></DashboardCard>. Data hooks live per-card; shared styles and skeletons live in the base.",
+        "explanation": "A shared shell with pluggable content reduces duplication and eases adding new cards/experiments.",
+        "tags": ["architecture", "composition", "design"]
+      }
+    ]
+  }
+  
