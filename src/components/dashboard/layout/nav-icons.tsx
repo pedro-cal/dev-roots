@@ -1,6 +1,7 @@
 import type { Icon } from "@phosphor-icons/react/dist/lib/types";
 import { BookOpenIcon } from "@phosphor-icons/react/dist/ssr/BookOpen";
 import { ChartPieIcon } from "@phosphor-icons/react/dist/ssr/ChartPie";
+import { CodeIcon } from "@phosphor-icons/react/dist/ssr/Code";
 import { GearSixIcon } from "@phosphor-icons/react/dist/ssr/GearSix";
 import { PlugsConnectedIcon } from "@phosphor-icons/react/dist/ssr/PlugsConnected";
 import { UserIcon } from "@phosphor-icons/react/dist/ssr/User";
@@ -13,6 +14,7 @@ export const navIcons = {
 	"plugs-connected": PlugsConnectedIcon,
 	"book-open": BookOpenIcon,
 	"x-square": XSquare,
+	code: CodeIcon,
 	user: UserIcon,
 	users: UsersIcon,
 } as Record<string, Icon>;

@@ -1,0 +1,115 @@
+{
+	"id": "api-manipulation",
+	"title": "API Response Data Manipulation",
+	"description": "Master data transformation, aggregation, sorting, enrichment, formatting, error handling, and async patterns for API responses in React applications.",
+	"totalChallenges": 8,
+	"categories": [
+		{
+			"id": "transform",
+			"title": "Transform",
+			"description": "Apply map/filter/reduce operations; convert data shapes; normalize to byId/ids patterns for efficient lookups"
+		},
+		{
+			"id": "aggregate",
+			"title": "Aggregate",
+			"description": "Group data by keys, calculate counts and totals, create date-based buckets for time-series analysis"
+		},
+		{
+			"id": "sort-paginate",
+			"title": "Sort + Paginate",
+			"description": "Implement stable sorting with custom comparators, cursor-based and page-based pagination patterns"
+		},
+		{
+			"id": "enrich",
+			"title": "Enrich",
+			"description": "Join related datasets by ID references, handle missing relations gracefully, denormalize nested data"
+		},
+		{
+			"id": "format",
+			"title": "Format",
+			"description": "Format currency with locale support, handle time/duration display, implement i18n-aware formatting"
+		},
+		{
+			"id": "errors",
+			"title": "Errors/Edges",
+			"description": "Handle empty responses, partial data, bad status codes; implement graceful UI states and fallbacks"
+		},
+		{
+			"id": "async",
+			"title": "Async Sequencing",
+			"description": "Manage dependent fetches, implement racing vs queuing strategies, add basic caching mechanisms"
+		},
+		{
+			"id": "react-timing",
+			"title": "React Timing",
+			"description": "Understand render vs effect timing, handle micro/macro tasks, avoid infinite loops and race conditions"
+		}
+	],
+	"challenges": [
+		{
+			"id": "transform-01",
+			"title": "Normalize User List",
+			"categoryId": "transform",
+			"difficulty": "medium",
+			"description": "Convert an array of users to a normalized structure with byId and ids arrays",
+			"tags": ["normalization", "reduce", "data-structures"]
+		},
+		{
+			"id": "aggregate-01",
+			"title": "Group Transactions by Date",
+			"categoryId": "aggregate",
+			"difficulty": "medium",
+			"description": "Group transactions by date and calculate daily totals",
+			"tags": ["groupBy", "reduce", "date-handling"]
+		},
+		{
+			"id": "sort-paginate-01",
+			"title": "Cursor-Based Pagination",
+			"categoryId": "sort-paginate",
+			"difficulty": "hard",
+			"description": "Implement stable sorting and cursor-based pagination for a list",
+			"tags": ["sorting", "pagination", "cursors"]
+		},
+		{
+			"id": "enrich-01",
+			"title": "Join Users with Posts",
+			"categoryId": "enrich",
+			"difficulty": "medium",
+			"description": "Join users with their posts and handle missing relations",
+			"tags": ["joins", "relations", "data-enrichment"]
+		},
+		{
+			"id": "format-01",
+			"title": "Format Prices and Dates",
+			"categoryId": "format",
+			"difficulty": "easy",
+			"description": "Format currency and dates with locale support",
+			"tags": ["i18n", "formatting", "Intl"]
+		},
+		{
+			"id": "errors-01",
+			"title": "Handle API Errors Gracefully",
+			"categoryId": "errors",
+			"difficulty": "medium",
+			"description": "Handle empty responses, partial data, and error states",
+			"tags": ["error-handling", "edge-cases", "ui-states"]
+		},
+		{
+			"id": "async-01",
+			"title": "Sequential Dependent Fetches",
+			"categoryId": "async",
+			"difficulty": "hard",
+			"description": "Fetch user data, then fetch their posts in sequence",
+			"tags": ["async", "promises", "dependent-fetches"]
+		},
+		{
+			"id": "react-timing-01",
+			"title": "Fix Infinite Render Loop",
+			"categoryId": "react-timing",
+			"difficulty": "medium",
+			"description": "Fix an infinite render loop caused by useEffect dependencies",
+			"tags": ["useEffect", "dependencies", "react-hooks"]
+		}
+	]
+}
+

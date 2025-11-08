@@ -8,6 +8,7 @@ export const paths = {
 		integrations: "/dashboard/integrations",
 		settings: "/dashboard/settings",
 		practiceSessions: "/dashboard/practice-sessions",
+		codingPractice: "/dashboard/coding-practice",
 	},
 	errors: { notFound: "/errors/not-found" },
 } as const;
