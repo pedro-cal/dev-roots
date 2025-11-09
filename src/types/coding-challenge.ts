@@ -45,5 +45,6 @@ export type ChallengeConfig = {
 	solution: string;
 	testCases: TestCase[];
 	hints?: string[];
+	instructions?: string;
 };
 

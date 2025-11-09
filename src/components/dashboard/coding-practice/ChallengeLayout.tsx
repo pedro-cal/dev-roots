@@ -49,8 +49,8 @@ export function ChallengeLayout({ config, onReset, onRunTests, children }: Chall
 				<CardContent>
 					<Stack spacing={2}>
 						<Typography variant="h6">Instructions</Typography>
-						<Typography variant="body2" color="text.secondary">
-							Complete the TODO comments in the code editor below. Your solution should pass all test cases.
+						<Typography variant="body2" color="text.secondary" sx={{ whiteSpace: "pre-line" }}>
+							{config.instructions || "Complete the TODO comments in the code editor below. Your solution should pass all test cases."}
 						</Typography>
 
 						{config.hints && config.hints.length > 0 && (
