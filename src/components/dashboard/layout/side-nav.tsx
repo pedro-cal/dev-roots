@@ -7,7 +7,6 @@ import Box from "@mui/material/Box";
 import Divider from "@mui/material/Divider";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
-import { CaretUpDownIcon } from "@phosphor-icons/react/dist/ssr/CaretUpDown";
 
 import type { NavItemConfig } from "@/types/nav";
 import { paths } from "@/paths";
@@ -50,9 +49,10 @@ export function SideNav(): React.JSX.Element {
 		>
 			<Stack spacing={2} sx={{ p: 3 }}>
 				<Box component={RouterLink} href={paths.home} sx={{ display: "inline-flex" }}>
-					<Logo color="light" height={32} width={122} />
+					<Logo color="light" height={100} width={240} />
 				</Box>
-				<Box
+				{/* TODO: Hidden workspace dropdown */}
+				{/* <Box
 					sx={{
 						alignItems: "center",
 						backgroundColor: "var(--mui-palette-neutral-950)",
@@ -72,7 +72,7 @@ export function SideNav(): React.JSX.Element {
 						</Typography>
 					</Box>
 					<CaretUpDownIcon />
-				</Box>
+				</Box> */}
 			</Stack>
 			<Divider sx={{ borderColor: "var(--mui-palette-neutral-700)" }} />
 			<Box component="nav" sx={{ flex: "1 1 auto", p: "12px" }}>
