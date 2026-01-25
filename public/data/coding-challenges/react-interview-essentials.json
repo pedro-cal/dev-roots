@@ -1,0 +1,120 @@
+{
+	"id": "react-interview-essentials",
+	"title": "React Interview Essentials",
+	"description": "Master the most common React coding challenges asked in frontend interviews. Practice state management, data fetching, forms, performance optimization, and modern React patterns.",
+	"totalChallenges": 10,
+	"categories": [
+		{
+			"id": "state-crud",
+			"title": "State & CRUD",
+			"description": "Master state management with useState, handle CRUD operations, and manage UI state for modals and interactive components"
+		},
+		{
+			"id": "list-operations",
+			"title": "List Operations",
+			"description": "Filter, search, and sort lists efficiently. Handle controlled inputs and real-time data manipulation"
+		},
+		{
+			"id": "data-fetching",
+			"title": "Data Fetching",
+			"description": "Fetch data from APIs, handle loading and error states, implement performance optimizations like debouncing"
+		},
+		{
+			"id": "forms",
+			"title": "Forms & Validation",
+			"description": "Build controlled forms with validation logic, error messages, and proper state management"
+		},
+		{
+			"id": "advanced-patterns",
+			"title": "Advanced Patterns",
+			"description": "Implement Context API for global state, create custom hooks, and understand React's component lifecycle"
+		},
+		{
+			"id": "refactoring",
+			"title": "Refactoring & Debugging",
+			"description": "Debug common React issues, refactor class components to functional components, and fix performance problems"
+		}
+	],
+	"challenges": [
+		{
+			"id": "state-crud-01",
+			"title": "Build a To-Do List with CRUD",
+			"categoryId": "state-crud",
+			"difficulty": "easy",
+			"description": "Create a to-do list where users can add, remove, and toggle task completion",
+			"tags": ["useState", "CRUD", "list-rendering"]
+		},
+		{
+			"id": "data-fetching-01",
+			"title": "Fetch and Display API Data",
+			"categoryId": "data-fetching",
+			"difficulty": "easy",
+			"description": "Fetch data from an API and display it with loading and error states",
+			"tags": ["useEffect", "async", "loading-states"]
+		},
+		{
+			"id": "list-operations-01",
+			"title": "Implement a Search Filter",
+			"categoryId": "list-operations",
+			"difficulty": "easy",
+			"description": "Build a search bar that filters a list in real-time as the user types",
+			"tags": ["controlled-input", "filter", "search"]
+		},
+		{
+			"id": "forms-01",
+			"title": "Create a Form with Validation",
+			"categoryId": "forms",
+			"difficulty": "medium",
+			"description": "Build a registration form with field validation and error messages",
+			"tags": ["forms", "validation", "controlled-components"]
+		},
+		{
+			"id": "state-crud-02",
+			"title": "Implement a Modal Dialog",
+			"categoryId": "state-crud",
+			"difficulty": "easy",
+			"description": "Create a reusable modal component that opens and closes on user interaction",
+			"tags": ["conditional-rendering", "state", "ui-patterns"]
+		},
+		{
+			"id": "list-operations-02",
+			"title": "Sort a List of Data",
+			"categoryId": "list-operations",
+			"difficulty": "easy",
+			"description": "Implement ascending/descending sorting for a list of objects",
+			"tags": ["sorting", "array-methods", "immutability"]
+		},
+		{
+			"id": "data-fetching-02",
+			"title": "Optimize Search with Debouncing",
+			"categoryId": "data-fetching",
+			"difficulty": "medium",
+			"description": "Implement debounced search to reduce API calls on every keystroke",
+			"tags": ["debounce", "performance", "useEffect"]
+		},
+		{
+			"id": "advanced-patterns-01",
+			"title": "Theme Toggle with Context API",
+			"categoryId": "advanced-patterns",
+			"difficulty": "medium",
+			"description": "Implement global theme state using React Context for light/dark mode",
+			"tags": ["Context", "global-state", "useContext"]
+		},
+		{
+			"id": "refactoring-01",
+			"title": "Debug and Fix React Bugs",
+			"categoryId": "refactoring",
+			"difficulty": "medium",
+			"description": "Identify and fix common React bugs in a broken component",
+			"tags": ["debugging", "keys", "useEffect"]
+		},
+		{
+			"id": "refactoring-02",
+			"title": "Refactor Class to Functional Component",
+			"categoryId": "refactoring",
+			"difficulty": "easy",
+			"description": "Convert a class component to a functional component using hooks",
+			"tags": ["hooks", "refactoring", "modern-react"]
+		}
+	]
+}

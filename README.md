@@ -1,90 +1,98 @@
-## [Devias Kit - React](https://material-kit-react.devias.io/)
+# React Practice Suite
 
-![license](https://img.shields.io/badge/license-MIT-blue.svg)
+A comprehensive React coding practice platform built with Next.js 14, TypeScript, and Material-UI. Practice real-world interview challenges with an integrated code editor, test runner, and instant feedback system.
 
-[![Devias Kit - React](https://github.com/devias-io/material-kit-react/blob/main/public/assets/thumbnail.png)](https://material-kit-react.devias.io/)
+## Tech Stack
 
-> Free React Admin Dashboard made with [MUI's](https://mui.com) components, [React](https://reactjs.org) and of course [Next.js](https://github.com/vercel/next.js) to boost your app development process!
+- **Framework:** Next.js 14 (App Router)
+- **Language:** TypeScript
+- **UI Library:** Material-UI (MUI)
+- **Code Editor:** Monaco Editor (VS Code editor)
+- **Styling:** CSS Modules + MUI Theme
+- **Package Manager:** pnpm
 
-## Pages 
+## Quick Start
 
-- [Dashboard](https://material-kit-react.devias.io)
-- [Customers](https://material-kit-react.devias.io/dashboard/customers)
-- [Integrations](https://material-kit-react.devias.io/dashboard/integrations)
-- [Settings](https://material-kit-react.devias.io/dashboard/settings)
-- [Account](https://material-kit-react.devias.io/dashboard/account)
-- [Sign In](https://material-kit-react.devias.io/auth/sign-in)
-- [Sign Up](https://material-kit-react.devias.io/auth/sign-up)
-- [Reset Password](https://material-kit-react.devias.io/auth/reset-password)
+```bash
+# Install dependencies
+pnpm install
 
-## Free Figma Community File
+# Run development server
+pnpm dev
 
-- [Duplicate File](https://www.figma.com/file/b3L1Np4RYiicZAOMopHNkm/Devias-Dashboard-Design-Library-Kit)
-
-## Upgrade to PRO Version
-
-We also have a pro version of this product which bundles even more pages and components if you want
-to save more time and design efforts :)
-
-| Free Version (this one)  | [Devias Kit Pro](https://mui.com/store/items/devias-kit-pro/)                |
-| ------------------------ | :--------------------------------------------------------------------------- |
-| **8** Pages              | **80+** Pages                                                                |
-| ✔ Custom Authentication  | ✔ Authentication with **Amplify**, **Auth0**, **Firebase** and **Supabase**  |
-| -                        | ✔ Vite Version                                                               |
-| -                        | ✔ Dark Mode Support                                                          |
-| -                        | ✔ Complete Users Flows                                                       |
-| -                        | ✔ Premium Technical Support                                                  |
-
-## Quick start
-
-- Clone the repo: `git clone https://github.com/devias-io/material-kit-react.git`
-- Make sure your Node.js and npm versions are up to date
-- Install dependencies: `npm install` or `yarn`
-- Start the server: `npm run dev` or `yarn dev`
-- Open browser: `http://localhost:3000`
-
-## File Structure
-
-Within the download you'll find the following directories and files:
-
-```
-┌── .editorconfig
-├── .eslintrc.js
-├── .gitignore
-├── CHANGELOG.md
-├── LICENSE.md
-├── next-env.d.ts
-├── next.config.js
-├── package.json
-├── README.md
-├── tsconfig.json
-├── public
-└── src
-	├── components
-	├── contexts
-	├── hooks
-	├── lib
-	├── styles
-	├── types
-	└── app
-		├── layout.tsx
-		├── page.tsx
-		├── auth
-		└── dashboard
+# Open browser
+http://localhost:3000
 ```
 
-## Resources
+## Implemented Challenge Sets
 
-- More freebies like this one: https://devias.io
+### 1. React Interview Essentials (10 challenges)
+The most common React coding challenges for frontend interviews covering state management, data fetching, forms, and modern React patterns.
 
-## Reporting Issues:
+[View detailed descriptions →](src/data/coding-challenges/react-interview-essentials/README.md)
 
-- [Github Issues Page](https://github.com/devias-io/material-kit-react/issues)
+**Categories:**
+- State & CRUD (To-Do list, Modal dialogs)
+- List Operations (Search filter, Sorting)
+- Data Fetching (API calls, Debouncing)
+- Forms & Validation
+- Advanced Patterns (Context API, Custom Hooks)
+- Refactoring & Debugging
+
+### 2. API Response Data Manipulation (8 challenges)
+Master data transformation, aggregation, sorting, enrichment, and error handling patterns for API responses.
+
+[View detailed descriptions →](src/data/coding-challenges/api-manipulation/README.md)
+
+**Categories:**
+- Transform (Normalization, Data structures)
+- Aggregate (Grouping, Calculations)
+- Sort + Paginate (Cursor-based pagination)
+- Enrich (Data joins, Relations)
+- Format (i18n, Currency, Dates)
+- Errors/Edges (Error handling, Fallbacks)
+- Async Sequencing (Dependent fetches)
+- React Timing (useEffect, Dependencies)
+
+## Project Structure
+
+```
+├── src/
+│   ├── app/
+│   │   └── dashboard/
+│   │       ├── coding-practice/        # Challenge browser & editor UI
+│   │       └── practice-sessions/      # Practice session tracking
+│   ├── components/
+│   │   └── dashboard/
+│   │       └── coding-practice/        # ChallengeEditor, TestResults
+│   ├── data/
+│   │   └── coding-challenges/          # Challenge implementations
+│   │       ├── react-interview-essentials/  # 10 React interview challenges
+│   │       └── api-manipulation/            # 8 API manipulation challenges
+│   └── types/
+│       └── coding-challenge.ts         # TypeScript types
+└── public/
+    └── data/
+        └── coding-challenges/          # Challenge metadata JSON
+            ├── react-interview-essentials.json
+            └── api-manipulation.json
+```
+
+## Features
+
+- **Interactive Code Editor:** Monaco-powered editor with syntax highlighting and IntelliSense
+- **Test Runner:** Built-in test execution with instant feedback
+- **Challenge Browser:** Browse challenges by topic and difficulty
+- **Progress Tracking:** Track completed challenges and practice sessions
+- **TypeScript Support:** Full TypeScript integration with type checking
+
+## Adding New Challenges
+
+1. Create challenge implementation in `src/data/coding-challenges/{topic}/{challenge-id}.ts`
+2. Add challenge metadata to `public/data/coding-challenges/{topic}.json`
+3. Include starter code, solution, and test cases
+4. Update topic README with challenge description
 
 ## License
 
-- Licensed under [MIT](https://github.com/devias-io/material-kit-react/blob/main/LICENSE.md)
-
-## Contact Us
-
-- Email Us: support@deviasio.zendesk.com
+Licensed under MIT

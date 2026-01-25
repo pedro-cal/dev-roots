@@ -16,6 +16,15 @@ import type { CodingTopic } from "@/types/coding-challenge";
 
 const topics: CodingTopic[] = [
 	{
+		id: "react-interview-essentials",
+		title: "React Interview Essentials",
+		description:
+			"Master the most common React coding challenges asked in frontend interviews. Practice state management, data fetching, forms, performance optimization, and modern React patterns.",
+		totalChallenges: 10,
+		categories: [],
+		challenges: [],
+	},
+	{
 		id: "api-manipulation",
 		title: "API Response Data Manipulation",
 		description:
